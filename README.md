@@ -12,7 +12,37 @@ saves the results in working_sequences.
 
 ## How to Run
 
-With the original outlet folders in place, run: bash prepare_data.sh
+With the original outlet folders in place, run ⁠ mkdir -p working_sequences ⁠ first, then ⁠ bash prepare_data.sh ⁠.
 
 
+
+
+## Step 2 - Identify sequence groups
+
+Run the following commands from the project directory.
+
+⁠ bash
+cat working_sequences/*.fasta > all_sequences.fasta
+conda create -n meat_alignment --override-channels -c conda-forge -c bioconda --strict-channel-priority clustalo=1.2.4
+conda activate meat_alignment
+clustalo -i all_sequences.fasta -o alignment_clustalo.fasta --seqtype=DNA --outfmt=fasta
+conda deactivate
+Rscript --vanilla analysis.R
+ ⁠
+
+Required R packages: ape, ggplot2 and cluster.
+For an existing installation, reuse the Conda environment.
+If the alignment already exists, reuse it or run in a clean directory.
+
+### Methodological rationale
+
+Clustal Omega was selected to align DNA sequences before calculating pairwise distances.
+
+JC69 was chosen as a simple evolutionary distance model, assuming equal nucleotide frequencies and substitution rates.
+
+PCoA was used to visualise sequence relationships, retaining ten coordinates for k-means clustering.
+
+K-means was used to identify sequence groups, with 25 random starts to reduce sensitivity to initial cluster centres.
+
+Silhouette analysis was used to evaluate clustering solutions from 2 to 10 groups. Five groups were selected because they achieved the highest mean silhouette score (0.80583).
 
