@@ -28,7 +28,7 @@ conda activate meat_alignment
 clustalo -i all_sequences.fasta -o alignment_clustalo.fasta --seqtype=DNA --outfmt=fasta
 conda deactivate
 Rscript --vanilla analysis.R
-~~⁠
+~~~
 
 Required R packages: ape, ggplot2 and cluster.
 For an existing installation, reuse the Conda environment.
