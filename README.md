@@ -21,14 +21,14 @@ With the original outlet folders in place, run ⁠ mkdir -p working_sequences�
 
 Run the following commands from the project directory.
 
-⁠ bash
+~~~bash
 cat working_sequences/*.fasta > all_sequences.fasta
 conda create -n meat_alignment --override-channels -c conda-forge -c bioconda --strict-channel-priority clustalo=1.2.4
 conda activate meat_alignment
 clustalo -i all_sequences.fasta -o alignment_clustalo.fasta --seqtype=DNA --outfmt=fasta
 conda deactivate
 Rscript --vanilla analysis.R
- ⁠
+~~⁠
 
 Required R packages: ape, ggplot2 and cluster.
 For an existing installation, reuse the Conda environment.
