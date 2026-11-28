@@ -27,3 +27,36 @@ ggsave("Silhouette_clustalo.png", width = 8, height = 6, dpi = 300)
 write.csv(as.matrix(table(pcoa_df$Outlet, pcoa_df$Cluster)), "outlet_clusters_clustalo.csv")
 write.csv(pcoa_df, "sequence_clusters_clustalo.csv")
 write.csv(sil_df, "silhouette_scores_clustalo.csv", row.names = FALSE)
+# Step 3: Selecting representative sequences
+
+pcoa_coords <- pcoa$points
+
+dist_to_center <- sqrt(rowSums(
+  (pcoa_coords - km_final$centers[km_final$cluster, ])^2
+))
+
+rep_indices <- tapply(seq_along(dist_to_center),
+                      km_final$cluster,
+                      function(i) i[which.min(dist_to_center[i])])
+
+rep_names <- rownames(pcoa_coords)[rep_indices]
+
+original_dna <- ape::read.dna("all_sequences.fasta",
+                             format = "fasta",
+                             as.matrix = FALSE)
+
+representative_dna <- original_dna[rep_names]
+
+ape::write.dna(representative_dna,
+               file = "representative_sequences.fasta",
+               format = "fasta")
+
+representative_table <- data.frame(
+  Cluster = 1:5,
+  Sequence = rep_names,
+  Distance = dist_to_center[rep_indices]
+)
+
+write.csv(representative_table,
+          "representative_sequences.csv",
+          row.names = FALSE)

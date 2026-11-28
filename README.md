@@ -46,3 +46,10 @@ K-means was used to identify sequence groups, with 25 random starts to reduce se
 
 Silhouette analysis was used to evaluate clustering solutions from 2 to 10 groups. Five groups were selected because they achieved the highest mean silhouette score (0.80583).
 
+## Step 3 - Selecting representative sequences
+
+The closest sequence to each cluster centre was selected using Euclidean distances across 10 PCoA axes.
+
+### Output files
+•⁠  ⁠representative_sequences.fasta
+•⁠  ⁠representative_sequences.csv
