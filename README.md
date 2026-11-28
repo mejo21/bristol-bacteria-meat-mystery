@@ -53,3 +53,13 @@ The closest sequence to each cluster centre was selected using Euclidean distanc
 ### Output files
 •⁠  ⁠representative_sequences.fasta
 •⁠  ⁠representative_sequences.csv
+
+## Step 4 - ORF prediction and translation
+ I used Python (3.14.9) and Biopython (1.88), based on Week 8 Exercise 8.3, with some AI help.
+I checked six reading frames with Table 11. Frame 0 on the forward strand gave the longest ORF for all five sequences, but the start of outlet_05_seq032 was not clear.
+I saved the five protein sequences and checked them for stop symbols.
+Run the script
+python predict_orfs.py
+Output files
+- predict_orfs.py
+- predicted_proteins.fasta
