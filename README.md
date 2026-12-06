@@ -120,7 +120,7 @@ The following steps describe how the main analysis was completed.
 1.Prepare the DNA sequences
 
 The working folder was created and the Bash script was run:
-bash
+
 mkdir -p working_sequences
 bash prepare_data.sh
 
